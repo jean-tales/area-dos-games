@@ -1,3 +1,4 @@
+import "./PaginaLogin.css"
 import Inicial from "../../componentes/Inicial/Inicial";
 import InputCustomizado from "../../componentes/InputCustomizado/InputCustomizado";
 import BotaoCusomizado from "../../componentes/BotaoCustomizado/BotaoCustomizado";
@@ -29,7 +30,9 @@ function PaginaLogin() {
 
   return (
     <Inicial>
+     <div className="PaginaLogin_root">
       <h2>login</h2>
+     <div className="PaginaLogin_input">
       <InputCustomizado
         label="email"
         type="email"
@@ -47,10 +50,12 @@ function PaginaLogin() {
       <BotaoCusomizado tipo="primario" aoClicar={entrar}>
         entrar
       </BotaoCusomizado>
+     </div>
 
       <span className="">
         não tem conta? <Link to="/cadastro-usuario">cadastre_se</Link>
       </span>
+     </div>
     </Inicial>
   );
 };

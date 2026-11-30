@@ -1,3 +1,4 @@
+import "./PaginaCadastroUsuatio.css";
 import Inicial from "../../componentes/Inicial/Inicial";
 import InputCustomizado from "../../componentes/InputCustomizado/InputCustomizado";
 import BotaoCusomizado from "../../componentes/BotaoCustomizado/BotaoCustomizado";
@@ -17,7 +18,7 @@ function PaginaCadastroUsuario() {
   });
 
   const salvar = () => {
-   try {
+    try {
       if (
         !formUsuario.nome.trim() ||
         !formUsuario.email.trim() ||
@@ -28,7 +29,7 @@ function PaginaCadastroUsuario() {
       }
 
       if (!validarEmail(formUsuario.email)) {
-       toast.error("email invalido");
+        toast.error("email invalido");
       }
 
       if (formUsuario.senha !== formUsuario.confirmarSenha) {
@@ -38,53 +39,58 @@ function PaginaCadastroUsuario() {
 
       novoUsuario(formUsuario);
       toast.success("Usuário cadastrado com sucesso!");
-      navigate('/login');
+      navigate("/login");
     } catch (error) {
       toast.error(error.message);
     }
   };
 
   return (
-    <Inicial titulo="novo usuario" voltarPara="/login">
-      <InputCustomizado
-        label="nome"
-        type="text"
-        value={formUsuario.nome}
-        onChange={(e) =>
-          setFormUsuario({ ...formUsuario, nome: e.target.value })
-        }
-      />
+    <Inicial voltarPara="/login">
+      <div className="PaginaCadastroUsuario_root">
+        <h2>cadastro</h2>
+        <div className="PaginaCadastroUsuario_input">
+          <InputCustomizado
+            label="nome"
+            type="text"
+            value={formUsuario.nome}
+            onChange={(e) =>
+              setFormUsuario({ ...formUsuario, nome: e.target.value })
+            }
+          />
 
-      <InputCustomizado
-        label="email"
-        type="email"
-        value={formUsuario.email}
-        onChange={(e) =>
-          setFormUsuario({ ...formUsuario, email: e.target.value })
-        }
-      />
+          <InputCustomizado
+            label="email"
+            type="email"
+            value={formUsuario.email}
+            onChange={(e) =>
+              setFormUsuario({ ...formUsuario, email: e.target.value })
+            }
+          />
 
-      <InputCustomizado
-        label="senha"
-        type="password"
-        value={formUsuario.senha}
-        onChange={(e) =>
-          setFormUsuario({ ...formUsuario, senha: e.target.value })
-        }
-      />
+          <InputCustomizado
+            label="senha"
+            type="password"
+            value={formUsuario.senha}
+            onChange={(e) =>
+              setFormUsuario({ ...formUsuario, senha: e.target.value })
+            }
+          />
 
-      <InputCustomizado
-        label="confirmar senha"
-        type="password"
-        value={formUsuario.confirmarSenha}
-        onChange={(e) =>
-          setFormUsuario({ ...formUsuario, confirmarSenha: e.target.value })
-        }
-      />
+          <InputCustomizado
+            label="confirmar senha"
+            type="password"
+            value={formUsuario.confirmarSenha}
+            onChange={(e) =>
+              setFormUsuario({ ...formUsuario, confirmarSenha: e.target.value })
+            }
+          />
 
-      <BotaoCusomizado tipo="primario" aoClicar={salvar}>
-        salvar
-      </BotaoCusomizado>
+          <BotaoCusomizado tipo="primario" aoClicar={salvar}>
+            salvar
+          </BotaoCusomizado>
+        </div>
+      </div>
     </Inicial>
   );
 }

@@ -1,0 +1,17 @@
+.PaginaCadastroUsuario_root{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; 
+}
+
+.PaginaCadastroUsuario_input{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #07268f;
+    padding: 15px;
+    border-radius: 10px;
+    align-items: center;
+    margin: 10px;
+}
