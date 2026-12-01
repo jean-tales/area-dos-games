@@ -52,7 +52,7 @@ function PaginaLogin() {
       </BotaoCusomizado>
      </div>
 
-      <span className="">
+      <span className="link_cadastro">
         não tem conta? <Link to="/cadastro-usuario">cadastre_se</Link>
       </span>
      </div>

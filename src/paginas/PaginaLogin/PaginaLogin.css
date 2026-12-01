@@ -16,3 +16,11 @@
      padding: 15px;
      margin: 10px;
 }
+
+.link_cadastro > a {
+  color:#266bec;
+}
+
+.link_cadastro{
+  color: aliceblue;
+}
