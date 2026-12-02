@@ -3,13 +3,13 @@ import Inicial from "../../componentes/Inicial/Inicial";
 import InputCustomizado from "../../componentes/InputCustomizado/InputCustomizado";
 import BotaoCusomizado from "../../componentes/BotaoCustomizado/BotaoCustomizado";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { loginUsuario } from "../../servicos/usuarios.servico";
 
 function PaginaLogin() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [formLogin, setFormLogin] = useState({
     email: "",
     senha: "",
@@ -22,7 +22,7 @@ function PaginaLogin() {
       }
 
       loginUsuario(formLogin);
-      navigate("/");
+      window.location.href = "/";
     } catch (error) {
       toast.error(error.message);
     }
@@ -31,6 +31,7 @@ function PaginaLogin() {
   return (
     <Inicial>
      <div className="PaginaLogin_root">
+      <h1>área dos games</h1>
       <h2>login</h2>
      <div className="PaginaLogin_input">
       <InputCustomizado
