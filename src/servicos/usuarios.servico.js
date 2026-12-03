@@ -3,7 +3,7 @@ import {
   salvarNoLocalStorage,
 } from "./localStorage.servico";
 
-import md5 from 'js-md5';
+import md5 from "js-md5";
 
 export const novoUsuario = (usuario) => {
   const usuarios = buscarNoLocalStorage("usuarios") || [];
@@ -25,16 +25,20 @@ export const loginUsuario = (usuario) => {
   const usuarios = buscarNoLocalStorage("usuarios") || [];
 
   const usuarioEncontrado = usuarios.find(
-    (u) => u.email === usuario.email && u.senha === md5(usuario.senha)
+    (u) => u.email === usuario.email && u.senha === md5(usuario.senha),
   );
 
-  if(!usuarioEncontrado) {
-     throw new Error("Email ou senha invalidos.");
+  if (!usuarioEncontrado) {
+    throw new Error("Email ou senha invalidos.");
   }
 
   salvarNoLocalStorage("usuarioLogado", usuarioEncontrado);
-}
+};
 
 export const buscarUsuarioLogado = () => {
   return buscarNoLocalStorage("usuarioLogado");
-}
+};
+
+export const logoutUsuario = () => {
+  localStorage.removeItem("usuarioLogado");
+};
